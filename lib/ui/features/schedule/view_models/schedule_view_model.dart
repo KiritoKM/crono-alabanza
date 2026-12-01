@@ -11,8 +11,10 @@ import '../../../../domain/models/server_role.dart';
 import '../../../../domain/models/service_slot.dart';
 import '../../../../domain/models/workload_stats.dart';
 import '../../../../domain/models/worship_server.dart';
+import '../../../../domain/use_cases/schedule_text_parser.dart';
 import '../../../../domain/use_cases/sunday_calendar_helper.dart';
 import '../../../../domain/use_cases/workload_analyzer.dart';
+import 'import_text_view_model.dart';
 
 class ScheduleViewModel extends ChangeNotifier {
   ScheduleViewModel({
@@ -210,6 +212,17 @@ class ScheduleViewModel extends ChangeNotifier {
       scheduleRepository: _scheduleRepo,
       targetYear: _selectedYear,
       targetMonth: _selectedMonth,
+    );
+  }
+
+  ImportTextViewModel createImportViewModel() {
+    return ImportTextViewModel(
+      scheduleRepository: _scheduleRepo,
+      serverRepository: _serverRepo,
+      settingsRepository: _settingsRepo,
+      parser: const ScheduleTextParser(),
+      initialYear: _selectedYear,
+      initialMonth: _selectedMonth,
     );
   }
 }

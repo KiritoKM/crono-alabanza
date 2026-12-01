@@ -8,6 +8,7 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/empty_state_card.dart';
 import '../../../core/widgets/status_badge.dart';
 import '../view_models/schedule_view_model.dart';
+import 'import_from_text_page.dart';
 import 'pdf_preview_view.dart';
 import 'sunday_editor_page.dart';
 
@@ -50,6 +51,32 @@ class ScheduleView extends StatelessWidget {
     );
   }
 
+  Future<void> _openImportFromText(BuildContext context) async {
+    final vm = viewModel.createImportViewModel();
+    final result = await Navigator.of(context).push<
+      ({int year, int month, int sundaysImported, int serversCreated})
+    >(
+      MaterialPageRoute(
+        builder: (_) => ImportFromTextPage(viewModel: vm),
+      ),
+    );
+    vm.dispose();
+
+    if (result != null && context.mounted) {
+      viewModel.goToMonth(result.year, result.month);
+      final serverMsg = result.serversCreated > 0
+          ? ' y ${result.serversCreated} ${result.serversCreated == 1 ? 'servidor nuevo' : 'servidores nuevos'}'
+          : '';
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            'Se importaron ${result.sundaysImported} domingos$serverMsg.',
+          ),
+        ),
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
@@ -67,12 +94,18 @@ class ScheduleView extends StatelessWidget {
           appBar: AppBar(
             title: const Text('Cronograma'),
             actions: <Widget>[
+              OutlinedButton.icon(
+                onPressed: () => _openImportFromText(context),
+                icon: const Icon(Icons.content_paste_go_rounded, size: 17),
+                label: const Text('Importar'),
+              ),
+              const SizedBox(width: 8),
               Padding(
                 padding: const EdgeInsets.only(right: 12),
                 child: FilledButton.icon(
                   onPressed: () => _openPdfPreview(context),
                   icon: const Icon(Icons.picture_as_pdf_rounded, size: 18),
-                  label: const Text('Exportar PDF'),
+                  label: const Text('PDF'),
                 ),
               ),
             ],

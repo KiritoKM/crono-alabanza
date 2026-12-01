@@ -49,7 +49,8 @@ void main() {
     expect(find.text('Domingo 27'), findsOneWidget);
     await tester.scrollUntilVisible(find.text('Domingo 06'), -200);
     expect(find.textContaining('Emanuel'), findsWidgets);
-    expect(find.text('Exportar PDF'), findsOneWidget);
+    expect(find.text('PDF'), findsOneWidget);
+    expect(find.text('Importar'), findsOneWidget);
 
     // Open Domingo 06 8:00 AM editor
     final firstSlot = find.text('8:00 AM').first;

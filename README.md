@@ -4,9 +4,11 @@ Aplicación móvil minimalista desarrollada en **Flutter** para programar los cr
 
 ## Descargar APK (Android)
 
-Ve a la sección de [**Releases**](../../releases) de este repositorio y descarga el archivo **`CronoAlabanza-v1.0.0-signed.apk`** para instalarlo directamente en tu dispositivo Android.
+Ve a la sección de [**Releases**](../../releases) de este repositorio y descarga el archivo **`CronoAlabanza-v1.1.0-signed.apk`** para instalarlo directamente en tu dispositivo Android.
 
 ## Funcionalidades principales
+
+- **Importar desde texto (WhatsApp)**: pega un cronograma en texto plano o con asteriscos de WhatsApp (`*06* EN AMBOS ALABANZA ADA`, `*13* ( *8:00am* ) ...`), detecta automáticamente los roles e instrumentos de servidores ya registrados, sugiere vinculaciones para nombres similares y permite registrar servidores nuevos o cambiar cualquier rol (ej. Pianista, Voz Principal, Voces de Apoyo) en un toque.
 
 - **Registro único de servidores**: guarda cada integrante una sola vez con soporte multi-rol (instrumentos específicos como Pianista, Baterista, Bajista, Guitarrista, etc., Voz Principal y Voces de Apoyo).
 - **Cronograma mensual automático**: calcula los 4 o 5 domingos reales de cada mes con cultos independientes a las **8:00 AM** y **10:00 AM**, atajo de copia rápida y sugerencia automática de equipo equilibrado.
